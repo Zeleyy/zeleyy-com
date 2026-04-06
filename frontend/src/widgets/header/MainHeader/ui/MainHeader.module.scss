@@ -1,11 +1,11 @@
 .header {
     position: sticky;
     backdrop-filter: blur(8px);
-    background-color: color-mix(in srgb, var(--color-background) 25%, transparent);
+    background-color: color-mix(in srgb, var(--bg-primary) 25%, transparent);
     min-height: 50px;
     top: 0;
     z-index: 1000;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--border-light);
     display: flex;
 
     
@@ -17,14 +17,14 @@
 
     &__title {
         font-size: 1.5rem;
-        color: var(--color-primary);
+        color: var(--primary);
     }
 
     &__toggle {
         position: relative;
         height: 35px;
         width: 35px;
-        border: 1px solid var(--color-text);
+        border: 1px solid var(--text-primary);
         background: transparent;
         cursor: pointer;
         font-size: 20px;
@@ -36,8 +36,8 @@
 
         &:hover,
         &:active {
-            color: var(--color-primary);
-            border-color: var(--color-primary);
+            color: var(--primary);
+            border-color: var(--primary);
         }
     }
 }

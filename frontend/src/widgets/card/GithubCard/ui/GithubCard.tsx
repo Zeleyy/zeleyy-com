@@ -7,7 +7,7 @@ import { useGithubProfile, useGithubRepos } from "../hooks";
 
 export const GithubCard = () => {
     const { data: profile, isLoading } = useGithubProfile();
-    const { data: repos, isLoading: isLoadingRepos } = useGithubRepos()
+    const { data: repos, isLoading: isReposLoading, isError: isRepoError } = useGithubRepos();
 
     return (
         <ProfileCard>
@@ -32,7 +32,7 @@ export const GithubCard = () => {
                         <GithubLink href={isLoading ? "#" : profile?.html_url}>
                             {isLoading
                                 ? <Skeleton maxWidth={150} height={20} radius="sm"/>
-                                : profile?.html_url.split("://")[1]
+                                : profile?.html_url?.split("://")[1]
                             }
                         </GithubLink>
                     </div>
@@ -70,22 +70,28 @@ export const GithubCard = () => {
 
                 <div className={styles.github__repos}>
                     <h4 className={styles.github__reposTitle}>Репозитории</h4>
-                    <div id="github-repos-container" className={styles.github__reposList}>
-                        {isLoadingRepos
-                            ? <>
-                                <Skeleton height={77} radius="sm"/>
-                                <Skeleton height={77} radius="sm"/>
-                            </>
-                            : repos?.map(e => (
-                                <GithubRepo
-                                    name={e.name}
-                                    html_url={e.html_url}
-                                    description={e.description}
-                                    language={e.language}
-                                />
-                            ))
-                        }
-                    </div>
+                    {isRepoError
+                        ? <div>Ошибка загрузки</div>
+                        : (
+                            <div id="github-repos-container" className={styles.github__reposList}>
+                                {isReposLoading
+                                    ? <>
+                                        <Skeleton height={77} radius="sm"/>
+                                        <Skeleton height={77} radius="sm"/>
+                                    </>
+                                    : repos?.map(e => (
+                                        <GithubRepo
+                                            key={e.name}
+                                            name={e.name}
+                                            html_url={e.html_url}
+                                            description={e.description}
+                                            language={e.language}
+                                        />
+                                    ))
+                                }
+                            </div>
+                        )
+                    }
                 </div>
             </div>
         </ProfileCard>

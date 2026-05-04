@@ -39,7 +39,7 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
         isDark: theme === 'dark',
         setTheme,
         toggleTheme,
-    }), [theme]);
+    }), [theme, setTheme, toggleTheme]);
 
     return (
         <ThemeContext.Provider value={contextValue}>

@@ -20,4 +20,4 @@ dev = [
 
 [tool.taskipy.tasks]
 dev = "uvicorn app.main:app --reload"
-prod = "gunicorn main:app --workers 1 --bind 127.0.0.1:8000 --max-requests 1000 --max-requests-jitter 100 --worker-class uvicorn.workers.UvicornWorker --timeout 10 --graceful-timeout 5"
+prod = "gunicorn app.main:app --workers 1 --bind 127.0.0.1:8000 --max-requests 1000 --max-requests-jitter 100 --worker-class uvicorn.workers.UvicornWorker --timeout 10 --graceful-timeout 5"

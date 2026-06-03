@@ -1,7 +1,6 @@
 .venv/
 .env
-data/
-static/
+storage/
 
 __pycache__/
 *.pyc

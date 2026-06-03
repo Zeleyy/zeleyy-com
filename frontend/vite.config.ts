@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 import { ViteMinifyPlugin } from "vite-plugin-minify";
 
 export default defineConfig({
@@ -19,12 +19,12 @@ export default defineConfig({
                     minSize: 10000,
                     groups: [
                         {
-                            name: 'vendor-react',
+                            name: "vendor-react",
                             test: /node_modules[\\/]react/,
                             priority: 20,
                         },
                         {
-                            name: 'vendor-others',
+                            name: "vendor-others",
                             test: /node_modules/,
                             priority: 10,
                         },
@@ -36,19 +36,24 @@ export default defineConfig({
 
     resolve: {
         alias: [
-            { find: '@', replacement: '/src' },
+            { find: "@", replacement: "/src" },
         ],
     },
 
     server: {
         proxy: {
-            '/api': {
-                target: 'http://127.0.0.1:8000',
+            "/api": {
+                target: "http://127.0.0.1:8000",
                 changeOrigin: true,
                 secure: false,
             },
-            '/static': {
-                target: 'http://127.0.0.1:8000',
+            "/static": {
+                target: "http://127.0.0.1:8000",
+                changeOrigin: true,
+                secure: false,
+            },
+            "/data": {
+                target: "http://127.0.0.1:8000",
                 changeOrigin: true,
                 secure: false,
             },

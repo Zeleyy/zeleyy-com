@@ -4,7 +4,7 @@ use crate::{
     AppState,
     api::{error::ErrorResponse, paths},
     models::github::{GithubProfile, GithubRepo},
-    services::github::{GithubService, GithubServiceError},
+    services::github::{self, GithubServiceError},
 };
 
 #[utoipa::path(
@@ -21,8 +21,7 @@ use crate::{
 pub async fn get_github_profile(
     State(state): State<AppState>,
 ) -> Result<Json<GithubProfile>, GithubServiceError> {
-    let service = GithubService::new(&state.http_client, &state.config);
-    let profile = service.get_profile().await?;
+    let profile = github::get_profile(&state.http_client, &state.config).await?;
     Ok(Json(profile))
 }
 
@@ -40,7 +39,6 @@ pub async fn get_github_profile(
 pub async fn get_github_repos(
     State(state): State<AppState>,
 ) -> Result<Json<Vec<GithubRepo>>, GithubServiceError> {
-    let service = GithubService::new(&state.http_client, &state.config);
-    let repos = service.get_repos().await?;
+    let repos = github::get_repos(&state.http_client, &state.config).await?;
     Ok(Json(repos))
 }

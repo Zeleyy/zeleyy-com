@@ -43,6 +43,11 @@ jobs:
                   rustup toolchain install "$RUST_VERSION" --profile minimal
                   rustup default "$RUST_VERSION"
 
+            - name: Cache Rust dependencies
+              uses: Swatinem/rust-cache@v2
+              with:
+                  workspaces: backend
+
             - name: Build backend
               working-directory: backend
               run: cargo build --release --locked

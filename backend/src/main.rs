@@ -66,7 +66,7 @@ async fn main() {
         }
 
         #[cfg(unix)]
-        Unix(path) => {
+        ListenTarget::Unix(path) => {
             use std::{fs, os::unix::fs::PermissionsExt};
             use tokio::net::UnixListener;
 

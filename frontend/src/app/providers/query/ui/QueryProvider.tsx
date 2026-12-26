@@ -1,20 +1,17 @@
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { createQueryClient } from "@/shared/api";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { queryClient } from "@/shared/api";
 
 interface QueryProviderProps {
     children: ReactNode;
 }
 
-export const QueryProvider = (props: QueryProviderProps) => {
-    const { children } = props;
-    const [queryClient] = useState(() => createQueryClient());
-
+export const QueryProvider = ({ children }: QueryProviderProps) => {
     return (
         <QueryClientProvider client={queryClient}>
             {children}
-            <ReactQueryDevtools initialIsOpen={false}/>
+            <ReactQueryDevtools initialIsOpen={false} />
         </QueryClientProvider>
     );
 };

@@ -1,26 +1,32 @@
-import { defineConfig } from "vite";
+import { defineConfig, type UserConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import path from "path";
 import { ViteMinifyPlugin } from "vite-plugin-minify";
 
-export default defineConfig({
-    plugins: [
-        react(),
-        ViteMinifyPlugin({}),
-    ],
+export default defineConfig((): UserConfig => ({
+    plugins: [react({ compiler: true }), ViteMinifyPlugin({})],
 
     build: {
         target: "esnext",
-        cssMinify: true,
+        cssMinify: "lightningcss",
+        cssCodeSplit: false,
         chunkSizeWarningLimit: 1000,
-        
+        sourcemap: false,
+
         rolldownOptions: {
             output: {
+                strictExecutionOrder: true,
                 codeSplitting: {
-                    minSize: 10000,
+                    minSize: 15000,
                     groups: [
                         {
                             name: "vendor-react",
-                            test: /node_modules[\\/]react/,
+                            test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                            priority: 30,
+                        },
+                        {
+                            name: "vendor-data",
+                            test: /node_modules[\\/](@tanstack[\\/]react-query|zustand)[\\/]/,
                             priority: 20,
                         },
                         {
@@ -35,9 +41,7 @@ export default defineConfig({
     },
 
     resolve: {
-        alias: [
-            { find: "@", replacement: "/src" },
-        ],
+        alias: [{ find: "@", replacement: path.resolve(import.meta.dirname, "./src") }],
     },
 
     server: {
@@ -59,4 +63,4 @@ export default defineConfig({
             },
         },
     },
-});
+}));

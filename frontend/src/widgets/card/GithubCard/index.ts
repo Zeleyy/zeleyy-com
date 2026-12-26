@@ -1,1 +1,1 @@
-export { GithubCard } from "./ui";
+export * from "./ui";

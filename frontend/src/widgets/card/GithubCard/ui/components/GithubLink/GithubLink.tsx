@@ -6,12 +6,7 @@ interface GithubLinkProps {
     href?: string;
 }
 
-export const GithubLink = (props: GithubLinkProps) => {
-    const {
-        children,
-        href,
-    } = props;
-
+export const GithubLink = ({ children, href }: GithubLinkProps) => {
     return (
         <a href={href} className={styles.githubLink} target="_blank" rel="noopener noreferrer">
             {children}

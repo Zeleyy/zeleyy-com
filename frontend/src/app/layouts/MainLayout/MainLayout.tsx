@@ -3,14 +3,12 @@ import { MainHeader } from "@/widgets/header";
 
 interface MainLayoutProps {
     children?: ReactNode;
-};
+}
 
-export const MainLayout = (props: MainLayoutProps) => {
-    const { children } = props;
-
+export const MainLayout = ({ children }: MainLayoutProps) => {
     return (
         <>
-            <MainHeader/>
+            <MainHeader />
             <main>{children}</main>
         </>
     );

@@ -1,15 +1,15 @@
 export interface GithubProfileModel {
     login: string;
-    avatar_url: string;
-    html_url: string;
-    public_repos: number;
+    avatarUrl: string;
+    htmlUrl: string;
+    publicRepos: number;
     followers: number;
     following: number;
 }
 
 export interface GithubRepoModel {
     name: string;
-    html_url: string;
+    htmlUrl: string;
     description: string | null;
     language: string | null;
 }

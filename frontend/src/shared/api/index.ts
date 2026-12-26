@@ -1,1 +1,1 @@
-export { createQueryClient } from "./client";
+export { queryClient } from "./queryClient";

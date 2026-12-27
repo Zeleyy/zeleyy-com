@@ -1,0 +1,24 @@
+name: "Setup SSH"
+description: "Configure SSH private key and known_hosts for deployment"
+
+inputs:
+    ssh-key:
+        description: "SSH private key"
+        required: true
+    server-host:
+        description: "Target server IP or hostname"
+        required: true
+
+runs:
+    using: "composite"
+    steps:
+        - name: Configure SSH key and known_hosts
+          shell: bash
+          env:
+              SSH_KEY: ${{ inputs.ssh-key }}
+              SERVER_HOST: ${{ inputs.server-host }}
+          run: |
+              install -m 700 -d ~/.ssh
+              printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_deploy
+              chmod 600 ~/.ssh/id_deploy
+              ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts

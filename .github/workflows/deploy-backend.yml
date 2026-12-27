@@ -1,0 +1,74 @@
+name: Deploy Backend
+
+on:
+    push:
+        tags:
+            - "backend-v[0-9]+.[0-9]+.[0-9]+"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deploy-backend
+    cancel-in-progress: false
+
+env:
+    RUST_VERSION: "stable"
+    APP_NAME: zeleyy-backend
+    BACKEND_DIR: /opt/zeleyy-com
+    SERVICE_NAME: zeleyy-com
+
+jobs:
+    deploy-backend:
+        runs-on: ubuntu-26.04
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Install Rust
+              run: |
+                  rustup toolchain install "$RUST_VERSION" --profile minimal
+                  rustup default "$RUST_VERSION"
+
+            - name: Cache Rust dependencies
+              uses: Swatinem/rust-cache@v2
+              with:
+                  workspaces: backend
+
+            - name: Build backend
+              working-directory: backend
+              run: cargo build --release --locked
+
+            - name: Setup SSH
+              uses: ./.github/actions/setup-ssh
+              with:
+                  ssh-key: ${{ secrets.SSH_PRIVATE_KEY }}
+                  server-host: ${{ secrets.SERVER_HOST }}
+
+            - name: Deploy backend
+              env:
+                  TARGET: ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}
+              run: |
+                  scp -i ~/.ssh/id_deploy "backend/target/release/$APP_NAME" "$TARGET:$BACKEND_DIR/$APP_NAME.new"
+
+                  ssh -i ~/.ssh/id_deploy "$TARGET" "
+                    set -e
+                    cd '$BACKEND_DIR'
+                    if [ -f '$APP_NAME' ]; then cp -f '$APP_NAME' '$APP_NAME.bak'; fi
+                    chmod +x '$APP_NAME.new'
+                    mv -f '$APP_NAME.new' '$APP_NAME'
+                    sudo -n systemctl restart '$SERVICE_NAME'
+
+                    for i in {1..15}; do
+                      STATUS=\$(systemctl is-active '$SERVICE_NAME' || true)
+                      if [ \"\$STATUS\" = \"active\" ]; then
+                        echo \"Service is active!\"
+                        exit 0
+                      fi
+                      sleep 1
+                    done
+
+                    echo \"Service failed to start (status: \$STATUS)\"
+                    journalctl -u '$SERVICE_NAME' -n 30 --no-pager
+                    exit 1
+                  "

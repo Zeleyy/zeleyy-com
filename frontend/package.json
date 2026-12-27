@@ -1,7 +1,7 @@
 {
     "name": "zeleyy_frontend",
     "private": true,
-    "version": "0.1.0",
+    "version": "0.1.1",
     "type": "module",
     "scripts": {
         "dev": "vite",
@@ -13,7 +13,8 @@
         "@tanstack/react-query": "^5.108.10",
         "clsx": "^2.1.1",
         "react": "^19.3.1",
-        "react-dom": "^19.3.1"
+        "react-dom": "^19.3.1",
+        "zustand": "^5.1.1"
     },
     "devDependencies": {
         "@tanstack/react-query-devtools": "^5.108.10",
@@ -21,6 +22,7 @@
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.4.0",
+        "knip": "^6.58.0",
         "oxc-transform-react": "^0.164.0",
         "oxlint": "^1.99.0",
         "oxlint-tsgolint": "^7.1.2000",

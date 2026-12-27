@@ -1,1 +1,0 @@
-export { ThemeContext, type ThemeContextProps } from "./ThemeContext";

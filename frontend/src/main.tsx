@@ -1,12 +1,19 @@
-import './app/styles/index.scss';
-import { createRoot } from 'react-dom/client';
-import { QueryProvider, ThemeProvider } from './app/providers';
-import App from './app/App.tsx';
+import "./app/styles/index.scss";
+import { createRoot } from "react-dom/client";
+import { QueryProvider } from "./app/query";
+import { bootstrapApp } from "./app/init";
+import App from "./app/App";
 
-createRoot(document.getElementById('root')!).render(
-    <QueryProvider>
-        <ThemeProvider>
-            <App />
-        </ThemeProvider>
-    </QueryProvider>
-);
+const root = createRoot(document.getElementById("root") as HTMLElement);
+
+bootstrapApp()
+    .then(() => {
+        root.render(
+            <QueryProvider>
+                <App />
+            </QueryProvider>,
+        );
+    })
+    .catch((error) => {
+        console.error("Failed to initialize app:", error);
+    });

@@ -1,1 +1,1 @@
-export { WaveLoader, Skeleton } from "./loading";
+export { Skeleton } from "./loading";
